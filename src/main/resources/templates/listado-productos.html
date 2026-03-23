@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><title>Productos EJE-08 PJR 4CM1 </title></head>
+
+<body>
+
+<h1>Productos</h1>
+<a th:href="@{/}">Regresar</a> &nbsp;
+<a th:href="@{/productos/agregar}">Agregar Producto</a>
+<br><br>
+
+<table border="1">
+    <tr><th>id</th><th>Nombre</th><th>Precio</th><th>Categoria</th><th>Acciones</th></tr>
+    <tr th:each="prod : ${productos}">
+        <td th:text="${prod.id}"></td>
+        <td th:text="${prod.nombre}"></td>
+        <td th:text="'$ ' + ${#numbers.formatDecimal(prod.precio, 1, 'COMMA', 2, 'POINT')}"></td>
+        <td th:text="${prod.categoria}"></td>
+        <td>
+            <a th:href="@{/productos/actualizar/{id}(id=${prod.id})}">Actualizar</a>
+            <a th:href="@{/productos/eliminar/{id}(id=${prod.id})}">Eliminar</a>
+        </td>
+    </tr>
+</table>
+
+
+</body>
+
+</html>

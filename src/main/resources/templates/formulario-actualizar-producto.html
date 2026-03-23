@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+
+<h1>Productos - Actualizar</h1>
+<a th:href="@{/productos}">Regresar</a><br><br>
+
+
+<form th:action="@{/productos/actualizar/{id}(id=${productoDto.id})}" th:object="${productoDto}" method="post">
+    <label>Nombre:</label><br>
+    <input type="text" th:field="*{nombre}"><br><br>
+
+    <label>Precio:</label><br>
+    <input type="number" step="any" th:field="*{precio}"><br><br>
+
+    <label>Categoria</label><br>
+    <select th:field="*{categoria}">
+        <option th:each="cat : ${listaCategorias}" th:value="${cat.nombre}" th:text="${cat.nombre}"></option>
+    </select><br><br>
+
+    <button type="submit">Actualizar</button>
+</form>
+
+</body>
+
+
+</html>

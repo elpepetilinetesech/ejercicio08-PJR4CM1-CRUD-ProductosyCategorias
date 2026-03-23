@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<body>
+
+<h1>Productos - Eliminar</h1>
+<a th:href="@{/productos}">Regresar</a><br><br>
+
+<label>Nombre:</label><br>
+<input type="text" th:value="${producto.nombre}" disabled><br><br>
+
+<label>Precio:</label><br>
+<input type="text" th:value="${producto.precio}" disabled><br><br>
+
+<label>Categoria</label><br>
+<input type="text" th:value="${producto.categoria}" disabled><br><br>
+
+
+<form th:action="@{/productos/eliminar/{id}(id=${producto.id})}" method="post">
+    <button type="submit">Eliminar</button>
+</form>
+
+
+</body>
+</html>

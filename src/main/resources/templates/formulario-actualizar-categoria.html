@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+
+<h1>Categorias - Actualizar</h1>
+
+
+<a th:href="@{/categorias}">Regresar</a><br><br>
+
+<form th:action="@{/categorias/actualizar/{id}(id=${categoriaDto.id})}" th:object="${categoriaDto}" method="post">
+    <label>Nombre:</label><br>
+    <input type="text" th:field="*{nombre}"><br><br>
+         <label>Descripcion:</label><br>
+    <textarea th:field="*{descripcion}" rows="4" cols="30"></textarea><br><br>
+    <button type="submit">Actualizar</button>
+</form>
+
+
+
+</body>
+</html>

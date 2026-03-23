@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Categorias EJE-08 PJR 4CM1</title></head>
+<body>
+<h1>Categorias</h1>
+<a th:href="@{/}">Regresar</a> &nbsp;
+<a th:href="@{/categorias/agregar}">Agregar Categoria</a>
+<br><br>
+<table border="1">
+    <tr><th>id</th><th>Nombre</th><th>Acciones</th></tr>
+    <tr th:each="cat : ${categorias}">
+        <td th:text="${cat.id}"></td>
+        <td th:text="${cat.nombre}"></td>
+        <td>
+            <a th:href="@{/categorias/actualizar/{id}(id=${cat.id})}">Actualizar</a>
+            <a th:href="@{/categorias/eliminar/{id}(id=${cat.id})}">Eliminar</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

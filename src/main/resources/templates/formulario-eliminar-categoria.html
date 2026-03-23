@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+
+    <h1>Categorias - Eliminar</h1>
+
+    <a th:href="@{/categorias}">Regresar</a><br><br>
+
+    <label>Nombre:</label><br>
+    <input type="text" th:value="${categoria.nombre}" disabled><br><br>
+
+    <label>Descripcion:</label><br>
+
+    <textarea th:text="${categoria.descripcion}" rows="4" cols="30" disabled></textarea><br><br>
+
+
+    <form th:action="@{/categorias/eliminar/{id}(id=${categoria.id})}" method="post">
+        <button type="submit">Eliminar</button>
+    </form>
+
+</body>
+</html>
